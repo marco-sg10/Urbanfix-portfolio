@@ -1,0 +1,46 @@
+name: Backend Deploy to Production
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'backend/**'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build with Maven
+        working-directory: ./backend
+        run: mvn clean package -DskipTests
+
+      - name: Create deployment package
+        run: |
+          mkdir -p deploy
+          cp backend/target/*.jar deploy/
+          cp backend/.env.example deploy/.env
+          tar -czf urbanfix-backend-deploy.tar.gz deploy/
+
+      - name: Upload deployment artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-package
+          path: urbanfix-backend-deploy.tar.gz
+          retention-days: 30
+
+      # Deployment steps must be configured based on your infrastructure
+      # Example: scp, ssh, docker push, etc.
