@@ -405,8 +405,8 @@ GitHub Actions workflows:
 Deployment steps must be configured based on your infrastructure (scp, docker push, etc.).
 
 ## Screenshots and Demo
+<img width="1104" height="545" alt="Captura desde 2026-12-01 13-36-14" src="https://github.com/user-attachments/assets/b6614220-17ef-4cb1-819f-101d79f394bb" />
 
-*Screenshots and demo videos will be added upon confirmation.*
 
 ## License
 
